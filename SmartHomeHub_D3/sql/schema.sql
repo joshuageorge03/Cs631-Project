@@ -1,0 +1,129 @@
+-- SmartHomeHub D3. Implementation of the submitted 14-relation D2.
+-- SQLite SQL. Foreign-key enforcement must be enabled on EVERY connection.
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE CUSTOMER (
+ CID INTEGER PRIMARY KEY CHECK(CID > 0),
+ Name TEXT NOT NULL CHECK(length(trim(Name)) > 0),
+ Address TEXT NOT NULL CHECK(length(trim(Address)) > 0),
+ Email TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(trim(Email)) > 0)
+);
+CREATE TABLE PLAN (
+ PID INTEGER PRIMARY KEY CHECK(PID > 0),
+ PName TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(trim(PName)) > 0),
+ Cost NUMERIC NOT NULL CHECK(typeof(Cost) IN ('integer','real') AND Cost >= 0)
+);
+CREATE TABLE HUB (
+ HID INTEGER PRIMARY KEY CHECK(HID > 0),
+ CID INTEGER NOT NULL REFERENCES CUSTOMER(CID) ON DELETE CASCADE,
+ PID INTEGER NOT NULL REFERENCES PLAN(PID) ON DELETE RESTRICT,
+ Location TEXT NOT NULL CHECK(length(trim(Location)) > 0),
+ Date TEXT NOT NULL CHECK(date(Date) IS NOT NULL AND Date = date(Date, '+0 days'))
+);
+CREATE TABLE RULE (
+ RID INTEGER PRIMARY KEY CHECK(RID > 0),
+ HID INTEGER NOT NULL REFERENCES HUB(HID) ON DELETE CASCADE,
+ RName TEXT NOT NULL CHECK(length(trim(RName)) > 0)
+);
+CREATE TABLE DEVICE (
+ DID INTEGER PRIMARY KEY CHECK(DID > 0),
+ HID INTEGER NOT NULL REFERENCES HUB(HID) ON DELETE CASCADE,
+ Description TEXT NOT NULL,
+ Status TEXT NOT NULL CHECK(Status IN ('Online','Offline','Maintenance')),
+ DevName TEXT NOT NULL CHECK(length(trim(DevName)) > 0),
+ Category TEXT NOT NULL CHECK(Category IN ('Lighting','Security','Climate','Energy','Sensors'))
+);
+CREATE TABLE ACTION (
+ AID INTEGER PRIMARY KEY CHECK(AID > 0),
+ DID INTEGER NOT NULL REFERENCES DEVICE(DID) ON DELETE RESTRICT,
+ ActionType TEXT NOT NULL CHECK(length(trim(ActionType)) > 0)
+);
+CREATE TABLE "TRIGGER" (
+ TID INTEGER PRIMARY KEY CHECK(TID > 0),
+ DID INTEGER REFERENCES DEVICE(DID) ON DELETE SET NULL,
+ "Condition" TEXT NOT NULL CHECK(length(trim("Condition")) > 0)
+);
+CREATE TABLE EXECUTES (
+ RID INTEGER NOT NULL REFERENCES RULE(RID) ON DELETE CASCADE,
+ AID INTEGER NOT NULL REFERENCES ACTION(AID) ON DELETE CASCADE,
+ PRIMARY KEY(RID, AID)
+);
+CREATE TABLE IS_ACTIVATED_BY (
+ RID INTEGER NOT NULL REFERENCES RULE(RID) ON DELETE CASCADE,
+ TID INTEGER NOT NULL REFERENCES "TRIGGER"(TID) ON DELETE CASCADE,
+ PRIMARY KEY(RID, TID)
+);
+CREATE TABLE READING (
+ DID INTEGER NOT NULL REFERENCES DEVICE(DID) ON DELETE CASCADE,
+ ReadID INTEGER NOT NULL CHECK(ReadID > 0),
+ ReadingType TEXT NOT NULL CHECK(length(trim(ReadingType)) > 0),
+ Value REAL NOT NULL CHECK(typeof(Value) IN ('integer','real')),
+ TimeStamp TEXT NOT NULL CHECK(datetime(TimeStamp) IS NOT NULL
+   AND TimeStamp = strftime('%Y-%m-%d %H:%M:%S', TimeStamp, '+0 days')),
+ PRIMARY KEY(DID, ReadID)
+);
+CREATE TABLE EVENT (
+ DID INTEGER NOT NULL REFERENCES DEVICE(DID) ON DELETE CASCADE,
+ EID INTEGER NOT NULL CHECK(EID > 0),
+ TimeStamp TEXT NOT NULL CHECK(datetime(TimeStamp) IS NOT NULL
+   AND TimeStamp = strftime('%Y-%m-%d %H:%M:%S', TimeStamp, '+0 days')),
+ Description TEXT NOT NULL CHECK(length(trim(Description)) > 0),
+ PRIMARY KEY(DID, EID)
+);
+CREATE TABLE S_CAMERA (
+ DID INTEGER PRIMARY KEY REFERENCES DEVICE(DID) ON DELETE CASCADE,
+ Resolution TEXT NOT NULL CHECK(length(trim(Resolution)) > 0),
+ ViewField REAL NOT NULL CHECK(typeof(ViewField) IN ('integer','real') AND ViewField > 0 AND ViewField <= 360)
+);
+CREATE TABLE S_LOCK (
+ DID INTEGER PRIMARY KEY REFERENCES DEVICE(DID) ON DELETE CASCADE,
+ LockType TEXT NOT NULL CHECK(length(trim(LockType)) > 0),
+ BatteryLevel REAL NOT NULL CHECK(typeof(BatteryLevel) IN ('integer','real') AND BatteryLevel BETWEEN 0 AND 100)
+);
+CREATE TABLE THERMOSTAT (
+ DID INTEGER PRIMARY KEY REFERENCES DEVICE(DID) ON DELETE CASCADE,
+ MinTemp REAL NOT NULL CHECK(typeof(MinTemp) IN ('integer','real')),
+ MaxTemp REAL NOT NULL CHECK(typeof(MaxTemp) IN ('integer','real')),
+ CHECK(MinTemp < MaxTemp)
+);
+
+-- A subtype PK/FK guarantees membership in DEVICE. These triggers add
+-- pairwise disjointness, including direct SQL inserts and DID updates.
+CREATE TRIGGER camera_disjoint_insert BEFORE INSERT ON S_CAMERA
+WHEN EXISTS(SELECT 1 FROM S_LOCK WHERE DID=NEW.DID)
+ OR EXISTS(SELECT 1 FROM THERMOSTAT WHERE DID=NEW.DID)
+BEGIN SELECT RAISE(ABORT,'DEVICE specialization must be disjoint'); END;
+CREATE TRIGGER camera_disjoint_update BEFORE UPDATE OF DID ON S_CAMERA
+WHEN EXISTS(SELECT 1 FROM S_LOCK WHERE DID=NEW.DID)
+ OR EXISTS(SELECT 1 FROM THERMOSTAT WHERE DID=NEW.DID)
+BEGIN SELECT RAISE(ABORT,'DEVICE specialization must be disjoint'); END;
+CREATE TRIGGER lock_disjoint_insert BEFORE INSERT ON S_LOCK
+WHEN EXISTS(SELECT 1 FROM S_CAMERA WHERE DID=NEW.DID)
+ OR EXISTS(SELECT 1 FROM THERMOSTAT WHERE DID=NEW.DID)
+BEGIN SELECT RAISE(ABORT,'DEVICE specialization must be disjoint'); END;
+CREATE TRIGGER lock_disjoint_update BEFORE UPDATE OF DID ON S_LOCK
+WHEN EXISTS(SELECT 1 FROM S_CAMERA WHERE DID=NEW.DID)
+ OR EXISTS(SELECT 1 FROM THERMOSTAT WHERE DID=NEW.DID)
+BEGIN SELECT RAISE(ABORT,'DEVICE specialization must be disjoint'); END;
+CREATE TRIGGER thermostat_disjoint_insert BEFORE INSERT ON THERMOSTAT
+WHEN EXISTS(SELECT 1 FROM S_CAMERA WHERE DID=NEW.DID)
+ OR EXISTS(SELECT 1 FROM S_LOCK WHERE DID=NEW.DID)
+BEGIN SELECT RAISE(ABORT,'DEVICE specialization must be disjoint'); END;
+CREATE TRIGGER thermostat_disjoint_update BEFORE UPDATE OF DID ON THERMOSTAT
+WHEN EXISTS(SELECT 1 FROM S_CAMERA WHERE DID=NEW.DID)
+ OR EXISTS(SELECT 1 FROM S_LOCK WHERE DID=NEW.DID)
+BEGIN SELECT RAISE(ABORT,'DEVICE specialization must be disjoint'); END;
+
+CREATE INDEX idx_hub_customer ON HUB(CID);
+CREATE INDEX idx_device_hub ON DEVICE(HID);
+CREATE INDEX idx_rule_hub ON RULE(HID);
+CREATE INDEX idx_action_device ON ACTION(DID);
+CREATE INDEX idx_trigger_device ON "TRIGGER"(DID);
+CREATE INDEX idx_executes_action ON EXECUTES(AID);
+CREATE INDEX idx_activated_trigger ON IS_ACTIVATED_BY(TID);
+CREATE INDEX idx_event_timestamp ON EVENT(TimeStamp);
+
+-- Minimum-one participation is checked before application COMMIT (see
+-- validate_database in smarthomehub.py). SQLite has no CREATE ASSERTION
+-- or deferred statement-level constraint triggers. Batch edits may pass
+-- through temporary incomplete states, but the application cannot commit them.

@@ -1,0 +1,80 @@
+
+REPORT 1 - Events per category per month
+Category | Month   | EventCount
+---------+---------+-----------
+Climate  | 2026-09 | 13        
+Energy   | 2026-09 | 10        
+Lighting | 2026-09 | 9         
+Security | 2026-09 | 41        
+Sensors  | 2026-09 | 3         
+Climate  | 2026-10 | 13        
+Energy   | 2026-10 | 9         
+Lighting | 2026-10 | 9         
+Security | 2026-10 | 41        
+Sensors  | 2026-10 | 3         
+Climate  | 2026-11 | 13        
+Energy   | 2026-11 | 8         
+Lighting | 2026-11 | 10        
+Security | 2026-11 | 41        
+Sensors  | 2026-11 | 3         
+(15 row(s))
+
+REPORT 2 - Average readings per device
+DeviceCount | TotalReadings | AverageReadingsPerDevice
+------------+---------------+-------------------------
+24          | 60            | 2.5                     
+(1 row(s))
+
+REPORT 3 - Top 10 event-generating devices
+DID | DevName   | Category | EventCount
+----+-----------+----------+-----------
+8   | Device 08 | Energy   | 19        
+16  | Device 16 | Lighting | 18        
+5   | Device 05 | Security | 17        
+13  | Device 13 | Security | 16        
+2   | Device 02 | Security | 15        
+21  | Device 21 | Security | 15        
+10  | Device 10 | Security | 14        
+18  | Device 18 | Security | 13        
+7   | Device 07 | Climate  | 12        
+15  | Device 15 | Climate  | 11        
+(10 row(s))
+
+REPORT 4 - Highest monthly-cost customers
+CID | Name          | MonthlyCost
+----+---------------+------------
+1   | Avery Patel   | 59.98      
+4   | Taylor Wilson | 59.98      
+(2 row(s))
+
+REPORT 5 - Rules per customer
+CID | Name          | RuleCount
+----+---------------+----------
+1   | Avery Patel   | 2        
+2   | Jordan Rivera | 2        
+3   | Morgan Chen   | 2        
+4   | Taylor Wilson | 2        
+5   | Casey Brown   | 1        
+6   | Riley Garcia  | 1        
+7   | Alex Johnson  | 0        
+8   | Sam Lee       | 0        
+(8 row(s))
+
+REPORT 6 - All customer monthly costs
+CID | Name          | HubCount | MonthlyCost
+----+---------------+----------+------------
+1   | Avery Patel   | 2        | 59.98      
+4   | Taylor Wilson | 2        | 59.98      
+3   | Morgan Chen   | 2        | 39.98      
+2   | Jordan Rivera | 2        | 29.98      
+6   | Riley Garcia  | 1        | 19.99      
+5   | Casey Brown   | 1        | 9.99       
+7   | Alex Johnson  | 1        | 9.99       
+8   | Sam Lee       | 1        | 0          
+(8 row(s))
+
+REPORT 7 - Average monthly customer cost
+AverageMonthlyCost
+------------------
+28.74             
+(1 row(s))

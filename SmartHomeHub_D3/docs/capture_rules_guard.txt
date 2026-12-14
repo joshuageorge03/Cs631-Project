@@ -1,0 +1,108 @@
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 2
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 2
+RID: 2
+RID | HID | RName                    
+----+-----+--------------------------
+2   | 2   | Home 2 evening automation
+(1 row(s))
+Actions:
+AID | DID | ActionType     
+----+-----+----------------
+1   | 1   | NotifyAndRecord
+2   | 3   | NotifyAndRecord
+(2 row(s))
+Triggers:
+TID | DID | Condition      
+----+-----+----------------
+1   | 2   | Motion detected
+2   | 4   | Motion detected
+(2 row(s))
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 18
+RID: 10
+TID: 10
+Not saved: Rule must have at least one trigger: [10]; Trigger must be attached to at least one rule: [10]
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 2
+RID: 10
+RID | HID | RName                     
+----+-----+---------------------------
+10  | 10  | Home 10 evening automation
+(1 row(s))
+Actions:
+AID | DID | ActionType     
+----+-----+----------------
+10  | 19  | NotifyAndRecord
+(1 row(s))
+Triggers:
+TID | DID | Condition      
+----+-----+----------------
+10  | 20  | Motion detected
+(1 row(s))
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 0
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.

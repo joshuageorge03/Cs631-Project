@@ -1,0 +1,8 @@
+HTTP integration suite: 18 tests PASS (plus 40 existing database/CLI tests).
+All list/new/edit/delete forms returned successful HTML for valid records.
+Mutation tests cover all entities and required rollback cases.
+Browser automation: NOT VERIFIED. Local Chromium could not start in this host;
+cloud browser could not reach the loopback service. No browser visual pass claimed.
+Mac launcher: bash syntax PASS; Info.plist parsed PASS. Finder execution must be
+rehearsed on macOS. No macOS host is available in this workspace.
+Included seed database unchanged; tests use isolated temporary copies.

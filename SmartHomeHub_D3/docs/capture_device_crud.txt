@@ -1,0 +1,91 @@
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 1
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 3
+HID: 12
+Description: Demonstration sensor
+Status [Online/Offline/Maintenance]: Online
+DevName: Demo Sensor
+Category [Lighting/Security/Climate/Energy/Sensors]: Sensors
+Subtype: 0 Generic, 1 S_CAMERA, 2 S_LOCK, 3 THERMOSTAT
+Subtype: 0
+New DID: 25
+Saved. All integrity checks passed.
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 4
+DID: 25
+Blank keeps the current value. Enter NULL only for an optional field.
+HID [12]: 
+Description [Demonstration sensor]: 
+Status [Online]: Offline
+DevName [Demo Sensor]: 
+Category [Sensors]: 
+Saved. All integrity checks passed.
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 2
+DID: 25
+DID | HID | Description          | Status  | DevName     | Category
+----+-----+----------------------+---------+-------------+---------
+25  | 12  | Demonstration sensor | Offline | Demo Sensor | Sensors 
+(1 row(s))
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 5
+DID to delete: 25
+Delete DEVICE 25? Type DELETE: DELETE
+Saved. All integrity checks passed.
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 0
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.

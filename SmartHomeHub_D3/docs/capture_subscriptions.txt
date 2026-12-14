@@ -1,0 +1,112 @@
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 3
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 5
+HID | CID | Name          | Location            | Date       | PID | PName        | Cost 
+----+-----+---------------+---------------------+------------+-----+--------------+------
+1   | 1   | Avery Patel   | Home 1, Newark, NJ  | 2026-09-01 | 3   | SecurityPlus | 29.99
+2   | 1   | Avery Patel   | Home 2, Newark, NJ  | 2026-09-02 | 3   | SecurityPlus | 29.99
+3   | 2   | Jordan Rivera | Home 3, Newark, NJ  | 2026-09-03 | 2   | Premium      | 19.99
+4   | 2   | Jordan Rivera | Home 4, Newark, NJ  | 2026-09-04 | 1   | Basic        | 9.99 
+5   | 3   | Morgan Chen   | Home 5, Newark, NJ  | 2026-09-05 | 2   | Premium      | 19.99
+6   | 3   | Morgan Chen   | Home 6, Newark, NJ  | 2026-09-06 | 2   | Premium      | 19.99
+7   | 4   | Taylor Wilson | Home 7, Newark, NJ  | 2026-09-07 | 3   | SecurityPlus | 29.99
+8   | 4   | Taylor Wilson | Home 8, Newark, NJ  | 2026-09-08 | 3   | SecurityPlus | 29.99
+9   | 5   | Casey Brown   | Home 9, Newark, NJ  | 2026-09-09 | 1   | Basic        | 9.99 
+10  | 6   | Riley Garcia  | Home 10, Newark, NJ | 2026-09-10 | 2   | Premium      | 19.99
+11  | 7   | Alex Johnson  | Home 11, Newark, NJ | 2026-09-11 | 1   | Basic        | 9.99 
+12  | 8   | Sam Lee       | Home 12, Newark, NJ | 2026-09-12 | 4   | Starter      | 0    
+(12 row(s))
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 9
+HID: 12
+New PID: 2
+Saved. All integrity checks passed.
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 5
+HID | CID | Name          | Location            | Date       | PID | PName        | Cost 
+----+-----+---------------+---------------------+------------+-----+--------------+------
+1   | 1   | Avery Patel   | Home 1, Newark, NJ  | 2026-09-01 | 3   | SecurityPlus | 29.99
+2   | 1   | Avery Patel   | Home 2, Newark, NJ  | 2026-09-02 | 3   | SecurityPlus | 29.99
+3   | 2   | Jordan Rivera | Home 3, Newark, NJ  | 2026-09-03 | 2   | Premium      | 19.99
+4   | 2   | Jordan Rivera | Home 4, Newark, NJ  | 2026-09-04 | 1   | Basic        | 9.99 
+5   | 3   | Morgan Chen   | Home 5, Newark, NJ  | 2026-09-05 | 2   | Premium      | 19.99
+6   | 3   | Morgan Chen   | Home 6, Newark, NJ  | 2026-09-06 | 2   | Premium      | 19.99
+7   | 4   | Taylor Wilson | Home 7, Newark, NJ  | 2026-09-07 | 3   | SecurityPlus | 29.99
+8   | 4   | Taylor Wilson | Home 8, Newark, NJ  | 2026-09-08 | 3   | SecurityPlus | 29.99
+9   | 5   | Casey Brown   | Home 9, Newark, NJ  | 2026-09-09 | 1   | Basic        | 9.99 
+10  | 6   | Riley Garcia  | Home 10, Newark, NJ | 2026-09-10 | 2   | Premium      | 19.99
+11  | 7   | Alex Johnson  | Home 11, Newark, NJ | 2026-09-11 | 1   | Basic        | 9.99 
+12  | 8   | Sam Lee       | Home 12, Newark, NJ | 2026-09-12 | 2   | Premium      | 19.99
+(12 row(s))
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 9
+HID: 12
+New PID: 4
+Saved. All integrity checks passed.
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 0
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.

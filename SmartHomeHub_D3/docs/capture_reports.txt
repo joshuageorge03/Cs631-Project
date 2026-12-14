@@ -1,0 +1,89 @@
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 4
+1 Events per category per month
+2 Average readings per device
+3 Top 10 event-generating devices
+4 Highest monthly-cost customers
+5 Rules per customer
+6 All customer monthly costs
+7 Average monthly customer cost
+0 Back
+Report: 2
+Average readings per device
+DeviceCount | TotalReadings | AverageReadingsPerDevice
+------------+---------------+-------------------------
+24          | 60            | 2.5                     
+(1 row(s))
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 4
+1 Events per category per month
+2 Average readings per device
+3 Top 10 event-generating devices
+4 Highest monthly-cost customers
+5 Rules per customer
+6 All customer monthly costs
+7 Average monthly customer cost
+0 Back
+Report: 4
+Highest monthly-cost customers
+CID | Name          | MonthlyCost
+----+---------------+------------
+1   | Avery Patel   | 59.98      
+4   | Taylor Wilson | 59.98      
+(2 row(s))
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 4
+1 Events per category per month
+2 Average readings per device
+3 Top 10 event-generating devices
+4 Highest monthly-cost customers
+5 Rules per customer
+6 All customer monthly costs
+7 Average monthly customer cost
+0 Back
+Report: 5
+Rules per customer
+CID | Name          | RuleCount
+----+---------------+----------
+1   | Avery Patel   | 2        
+2   | Jordan Rivera | 2        
+3   | Morgan Chen   | 2        
+4   | Taylor Wilson | 2        
+5   | Casey Brown   | 1        
+6   | Riley Garcia  | 1        
+7   | Alex Johnson  | 0        
+8   | Sam Lee       | 0        
+(8 row(s))
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.

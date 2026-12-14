@@ -1,0 +1,15 @@
+Validation: PASS (foreign keys, checks, specialization, minimum participation)
+CUSTOMER 8
+PLAN 4
+HUB 12
+RULE 10
+DEVICE 24
+ACTION 10
+TRIGGER 10
+EXECUTES 12
+IS_ACTIVATED_BY 12
+READING 60
+EVENT 226
+S_CAMERA 6
+S_LOCK 6
+THERMOSTAT 6

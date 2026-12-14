@@ -1,0 +1,36 @@
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 5
+Validation: PASS
+CUSTOMER: 8
+PLAN: 4
+HUB: 12
+RULE: 10
+DEVICE: 24
+ACTION: 10
+TRIGGER: 10
+EXECUTES: 12
+IS_ACTIVATED_BY: 12
+READING: 60
+EVENT: 226
+S_CAMERA: 6
+S_LOCK: 6
+THERMOSTAT: 6
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.

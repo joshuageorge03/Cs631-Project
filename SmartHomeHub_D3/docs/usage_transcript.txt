@@ -1,0 +1,459 @@
+=== main_menu ===
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.
+
+=== device_crud ===
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 1
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 3
+HID: 12
+Description: Demonstration sensor
+Status [Online/Offline/Maintenance]: Online
+DevName: Demo Sensor
+Category [Lighting/Security/Climate/Energy/Sensors]: Sensors
+Subtype: 0 Generic, 1 S_CAMERA, 2 S_LOCK, 3 THERMOSTAT
+Subtype: 0
+New DID: 25
+Saved. All integrity checks passed.
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 4
+DID: 25
+Blank keeps the current value. Enter NULL only for an optional field.
+HID [12]: 
+Description [Demonstration sensor]: 
+Status [Online]: Offline
+DevName [Demo Sensor]: 
+Category [Sensors]: 
+Saved. All integrity checks passed.
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 2
+DID: 25
+DID | HID | Description          | Status  | DevName     | Category
+----+-----+----------------------+---------+-------------+---------
+25  | 12  | Demonstration sensor | Offline | Demo Sensor | Sensors 
+(1 row(s))
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 5
+DID to delete: 25
+Delete DEVICE 25? Type DELETE: DELETE
+Saved. All integrity checks passed.
+
+Device & Event Management
+1 List/search devices    2 Device details
+3 Add device             4 Update device
+5 Remove device          6 Show device events
+7 Add event              8 Show device readings
+9 Add reading           10 Set/change subtype
+0 Back
+Choose: 0
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.
+
+=== rules_guard ===
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 2
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 2
+RID: 2
+RID | HID | RName                    
+----+-----+--------------------------
+2   | 2   | Home 2 evening automation
+(1 row(s))
+Actions:
+AID | DID | ActionType     
+----+-----+----------------
+1   | 1   | NotifyAndRecord
+2   | 3   | NotifyAndRecord
+(2 row(s))
+Triggers:
+TID | DID | Condition      
+----+-----+----------------
+1   | 2   | Motion detected
+2   | 4   | Motion detected
+(2 row(s))
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 18
+RID: 10
+TID: 10
+Not saved: Rule must have at least one trigger: [10]; Trigger must be attached to at least one rule: [10]
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 2
+RID: 10
+RID | HID | RName                     
+----+-----+---------------------------
+10  | 10  | Home 10 evening automation
+(1 row(s))
+Actions:
+AID | DID | ActionType     
+----+-----+----------------
+10  | 19  | NotifyAndRecord
+(1 row(s))
+Triggers:
+TID | DID | Condition      
+----+-----+----------------
+10  | 20  | Motion detected
+(1 row(s))
+
+Rule & Automation Management
+1 List rules             2 Rule details
+3 Add rule bundle        4 Update rule
+5 Remove rule            6 Rules for customer
+7 List actions           8 Add action to rule
+9 Update action         10 Remove action
+11 List triggers        12 Add trigger to rule
+13 Update trigger       14 Remove trigger
+15 Link existing action 16 Unlink action
+17 Link existing trigger 18 Unlink trigger
+0 Back
+Choose: 0
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.
+
+=== subscriptions ===
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 3
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 5
+HID | CID | Name          | Location            | Date       | PID | PName        | Cost 
+----+-----+---------------+---------------------+------------+-----+--------------+------
+1   | 1   | Avery Patel   | Home 1, Newark, NJ  | 2026-09-01 | 3   | SecurityPlus | 29.99
+2   | 1   | Avery Patel   | Home 2, Newark, NJ  | 2026-09-02 | 3   | SecurityPlus | 29.99
+3   | 2   | Jordan Rivera | Home 3, Newark, NJ  | 2026-09-03 | 2   | Premium      | 19.99
+4   | 2   | Jordan Rivera | Home 4, Newark, NJ  | 2026-09-04 | 1   | Basic        | 9.99 
+5   | 3   | Morgan Chen   | Home 5, Newark, NJ  | 2026-09-05 | 2   | Premium      | 19.99
+6   | 3   | Morgan Chen   | Home 6, Newark, NJ  | 2026-09-06 | 2   | Premium      | 19.99
+7   | 4   | Taylor Wilson | Home 7, Newark, NJ  | 2026-09-07 | 3   | SecurityPlus | 29.99
+8   | 4   | Taylor Wilson | Home 8, Newark, NJ  | 2026-09-08 | 3   | SecurityPlus | 29.99
+9   | 5   | Casey Brown   | Home 9, Newark, NJ  | 2026-09-09 | 1   | Basic        | 9.99 
+10  | 6   | Riley Garcia  | Home 10, Newark, NJ | 2026-09-10 | 2   | Premium      | 19.99
+11  | 7   | Alex Johnson  | Home 11, Newark, NJ | 2026-09-11 | 1   | Basic        | 9.99 
+12  | 8   | Sam Lee       | Home 12, Newark, NJ | 2026-09-12 | 4   | Starter      | 0    
+(12 row(s))
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 9
+HID: 12
+New PID: 2
+Saved. All integrity checks passed.
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 5
+HID | CID | Name          | Location            | Date       | PID | PName        | Cost 
+----+-----+---------------+---------------------+------------+-----+--------------+------
+1   | 1   | Avery Patel   | Home 1, Newark, NJ  | 2026-09-01 | 3   | SecurityPlus | 29.99
+2   | 1   | Avery Patel   | Home 2, Newark, NJ  | 2026-09-02 | 3   | SecurityPlus | 29.99
+3   | 2   | Jordan Rivera | Home 3, Newark, NJ  | 2026-09-03 | 2   | Premium      | 19.99
+4   | 2   | Jordan Rivera | Home 4, Newark, NJ  | 2026-09-04 | 1   | Basic        | 9.99 
+5   | 3   | Morgan Chen   | Home 5, Newark, NJ  | 2026-09-05 | 2   | Premium      | 19.99
+6   | 3   | Morgan Chen   | Home 6, Newark, NJ  | 2026-09-06 | 2   | Premium      | 19.99
+7   | 4   | Taylor Wilson | Home 7, Newark, NJ  | 2026-09-07 | 3   | SecurityPlus | 29.99
+8   | 4   | Taylor Wilson | Home 8, Newark, NJ  | 2026-09-08 | 3   | SecurityPlus | 29.99
+9   | 5   | Casey Brown   | Home 9, Newark, NJ  | 2026-09-09 | 1   | Basic        | 9.99 
+10  | 6   | Riley Garcia  | Home 10, Newark, NJ | 2026-09-10 | 2   | Premium      | 19.99
+11  | 7   | Alex Johnson  | Home 11, Newark, NJ | 2026-09-11 | 1   | Basic        | 9.99 
+12  | 8   | Sam Lee       | Home 12, Newark, NJ | 2026-09-12 | 2   | Premium      | 19.99
+(12 row(s))
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 9
+HID: 12
+New PID: 4
+Saved. All integrity checks passed.
+
+Customer & Subscription Management
+1 Customers/status       2 Add customer + first hub
+3 Update customer        4 Remove customer
+5 Hubs/subscriptions     6 Add hub
+7 Update hub             8 Remove hub
+9 Change hub plan       10 List plans
+11 Add plan             12 Update plan
+13 Remove unused plan
+0 Back
+Choose: 0
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.
+
+=== reports ===
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 4
+1 Events per category per month
+2 Average readings per device
+3 Top 10 event-generating devices
+4 Highest monthly-cost customers
+5 Rules per customer
+6 All customer monthly costs
+7 Average monthly customer cost
+0 Back
+Report: 2
+Average readings per device
+DeviceCount | TotalReadings | AverageReadingsPerDevice
+------------+---------------+-------------------------
+24          | 60            | 2.5                     
+(1 row(s))
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 4
+1 Events per category per month
+2 Average readings per device
+3 Top 10 event-generating devices
+4 Highest monthly-cost customers
+5 Rules per customer
+6 All customer monthly costs
+7 Average monthly customer cost
+0 Back
+Report: 4
+Highest monthly-cost customers
+CID | Name          | MonthlyCost
+----+---------------+------------
+1   | Avery Patel   | 59.98      
+4   | Taylor Wilson | 59.98      
+(2 row(s))
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 4
+1 Events per category per month
+2 Average readings per device
+3 Top 10 event-generating devices
+4 Highest monthly-cost customers
+5 Rules per customer
+6 All customer monthly costs
+7 Average monthly customer cost
+0 Back
+Report: 5
+Rules per customer
+CID | Name          | RuleCount
+----+---------------+----------
+1   | Avery Patel   | 2        
+2   | Jordan Rivera | 2        
+3   | Morgan Chen   | 2        
+4   | Taylor Wilson | 2        
+5   | Casey Brown   | 1        
+6   | Riley Garcia  | 1        
+7   | Alex Johnson  | 0        
+8   | Sam Lee       | 0        
+(8 row(s))
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.
+
+=== validation ===
+SmartHomeHub - CS 631 Group 2
+Enter ! during a form to cancel.
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 5
+Validation: PASS
+CUSTOMER: 8
+PLAN: 4
+HUB: 12
+RULE: 10
+DEVICE: 24
+ACTION: 10
+TRIGGER: 10
+EXECUTES: 12
+IS_ACTIVATED_BY: 12
+READING: 60
+EVENT: 226
+S_CAMERA: 6
+S_LOCK: 6
+THERMOSTAT: 6
+
+MAIN MENU
+1 Device & Event Management
+2 Rule & Automation Management
+3 Customer & Subscription Management
+4 Reporting
+5 Validate database / table counts
+0 Exit
+Choose: 0
+Goodbye.
